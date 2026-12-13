@@ -65,7 +65,26 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		// Question 2: implement
+		//add c as coefficient of x^n
+		if (n >= this.coefficients.length) {
+			double[] temp = new double[n + 1];
+			for (int i = 0; i < this.coefficients.length; i++) {
+				temp[i] = this.coefficients[i];
+			}
+			this.coefficients = temp;
+		}
+		this.coefficients[n] = c;
+		//update the degree
+		if ((c != 0) && (n > this.degree)) {this.degree = n;}
+		else if ((c == 0) && (n == this.degree)) {
+			int i = this.degree;
+			while (i > 0) {
+				if (this.coefficients[i] == 0){ i -= 1;}
+				else {break;}
+			this.degree = i;
+			}
+		}		
 	}
 
 	/*
