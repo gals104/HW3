@@ -23,7 +23,7 @@ public class A {
 		for (int j = 0; j < 11; j++) {
 			if (j > b1.getI()
 					&& (j == 2 || j == 3 || j == 5 || j == 7)) {
-				b2.setI(k); // replace
+				b2.setI(j); // replace
 				break;
 			}
 		}
