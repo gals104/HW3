@@ -122,8 +122,14 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		//Question 4: implement
+		double result = 0;
+		double power = 1;
+		for (int i = 0; i <= this.degree; i++) {
+			result += getCoefficient(i) * power;
+			power *= x;
+		}
+		return result;
 	}
 
 	/*
