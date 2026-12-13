@@ -140,8 +140,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		//Question 5: implement
+		if (this.degree == 0) {return new Polynomial();}
+		double[] derivative = new double[this.degree];
+		for (int i = 1; i <= this.degree; i++){
+			derivative[i - 1] = i * this.getCoefficient(i);
+		}
+		return new Polynomial(derivative);
+		
 	}
 
 	/*
