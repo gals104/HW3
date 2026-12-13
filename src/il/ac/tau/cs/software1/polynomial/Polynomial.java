@@ -82,8 +82,8 @@ public class Polynomial {
 			while (i > 0) {
 				if (this.coefficients[i] == 0){ i -= 1;}
 				else {break;}
-			this.degree = i;
 			}
+			this.degree = i;
 		}		
 	}
 
