@@ -93,8 +93,14 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		//Question 3: implement
+		int new_degree = polynomial.getDegree();
+		if (this.degree > new_degree) {new_degree = this.degree;}
+		double[] sum = new double[new_degree + 1];
+		for (int i = 0; i <= new_degree; i++){
+			sum[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(sum);
 	}
 
 	/*
@@ -103,8 +109,13 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		//Question 3: implement
+		if (a == 0) {return new Polynomial();}
+		double[] result = new double[this.degree + 1];
+		for (int i = 0; i <= this.degree; i++){
+			result[i] = a * this.getCoefficient(i);
+		}
+		return new Polynomial(result);
 	}
 
 	/*
