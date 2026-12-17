@@ -7,7 +7,6 @@ import il.ac.tau.cs.software1.framework.*;
 //imports added (Java Collections)
 ////////////////////////////////////////
 import java.util.ArrayList;
-import java.util.List;
 ////////////////////////////////////////
 
 public abstract class GameObject {
