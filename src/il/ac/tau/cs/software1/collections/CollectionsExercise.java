@@ -1,5 +1,8 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Dictionary;
 import java.util.HashMap;
 import java.util.List;
@@ -50,8 +53,31 @@ public class CollectionsExercise {
 	 * @pre: the numbers in lst are not negative
 	 * @post: lst is not changed
 	 */
-	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+	public static List<Integer> weirdSort(List<Integer> lst, int p) { 
+		// Question 15: implement
+		List<Integer> weird_list = new ArrayList<Integer>();
+		for (int num : lst){
+			weird_list.add(num);
+		}
+		Collections.sort(weird_list, new WeirdCompare(p));
+		return weird_list;
+	}
+
+	//comparator build for Question 15
+	private static class WeirdCompare implements Comparator<Integer>{
+
+		private int p;
+
+		public WeirdCompare(int p){
+			this.p = p;
+		}
+
+		public int compare(Integer a, Integer b){
+			double a_res = Math.cos(a % this.p);
+			double b_res = Math.cos(b % this.p);
+			if (a_res > b_res) {return 1;}
+			else if (b_res > a_res) {return -1;}
+			else {return 0;}
+		}
 	}
 }
