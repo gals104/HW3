@@ -2,6 +2,14 @@ package il.ac.tau.cs.software1.core;
 
 import java.util.List;
 
+import il.ac.tau.cs.software1.components.IComponent;
+
+////////////////////////////////////////
+//imports added (Java Collections)
+////////////////////////////////////////
+import java.util.ArrayList;
+////////////////////////////////////////
+
 /*
  * Static helper methods that work on lists of game objects
  * (in the same way that java.util.Collections works on collections).
@@ -11,7 +19,11 @@ public class GameObjects {
 	// Returns a new list with all the objects of the given list that are instances of the
 	// given type, in the same order. If there are no such objects, the new list is empty.
 	public static <T extends GameObject> List<T> findAll(List<? extends GameObject> objects, Class<T> type) {
-		// TODO (Question 13): implement
-		return null;
+		//Question 13: implement
+		List<T> same_type = new ArrayList<T>();
+		for (GameObject object : objects){
+			if (type.isInstance(object)){ same_type.add(type.cast(object));}
+		}
+		return same_type;
 	}
 }
